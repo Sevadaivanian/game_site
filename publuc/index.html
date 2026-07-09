@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero Dashboard RPG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ЭКРАН АВТОРИЗАЦИИ -->
+    <div id="auth-screen" class="box container">
+        <h2>Вход в Обитель Героев</h2>
+        <div class="form">
+            <input type="text" id="username" placeholder="Имя героя">
+            <input type="password" id="password" placeholder="Секретный пароль">
+            <button id="login-btn" class="btn btn-primary">Войти</button>
+            <button id="register-btn" class="btn">Регистрация</button>
+        </div>
+    </div>
+
+    <!-- ИГРОВОЙ ДАШБОРД (СКРЫТ ДО ЛОГИНА) -->
+    <div id="app-screen" class="dashboard" style="display: none;">
+        
+        <!-- Панель персонажа -->
+        <header class="box player-card">
+            <div class="avatar">🧙‍♂️</div>
+            <div class="stats">
+                <h3 id="hero-name">Имя Героя</h3>
+                <p>Уровень: <span id="hero-lvl" class="badge">1</span></p>
+                <div class="bar-container">
+                    <div id="exp-bar" class="bar exp" style="width: 0%"></div>
+                    <span class="bar-text">Опыт: <span id="hero-exp">0</span>/100</span>
+                </div>
+                <p>💰 Золото: <span id="hero-gold" class="gold-text">0</span></p>
+                <p>⚔️ Оружие: <span id="hero-weapon">Кулаки</span></p>
+            </div>
+            <button id="logout-btn" class="btn btn-danger">Покинуть мир</button>
+        </header>
+
+        <main class="grid-layout">
+            <!-- ВИДЖЕТ 1: КЛИКЕР-ПОДЗЕМЕЛЬЕ -->
+            <section class="box widget clicker-widget">
+                <h3>⚔️ Подземелье Монстров</h3>
+                <div class="monster-zone">
+                    <div id="monster" class="monster animate-idle">👹</div>
+                    <div id="damage-text" class="damage-popup"></div>
+                </div>
+                <div class="bar-container">
+                    <div id="hp-bar" class="bar hp" style="width: 100%"></div>
+                    <span class="bar-text">HP Монстра: <span id="monster-hp">50</span>/50</span>
+                </div>
+                <p class="hint">Кликай по монстру, чтобы нанести урон и заработать золото и опыт!</p>
+            </section>
+
+            <!-- ВИДЖЕТ 2: ОРУЖЕЙНАЯ ЛАВКА -->
+            <section class="box widget shop-widget">
+                <h3>🛒 Оружейная Лавка</h3>
+                <div class="shop-item">
+                    <span>🗡️ Стальной Меч (+5 к клику)</span>
+                    <button id="buy-sword-btn" class="btn btn-success">Купить (50 💰)</button>
+                </div>
+                <div class="shop-item" style="margin-top: 10px;">
+                    <span>🔮 Посох Мага (+15 к клику)</span>
+                    <button id="buy-staff-btn" class="btn btn-success">Купить (150 💰)</button>
+                </div>
+            </section>
+
+            <!-- ВИДЖЕТ 3: ЕЖЕДНЕВНЫЕ КВЕСТЫ -->
+            <section class="box widget quests-widget">
+                <h3>📜 Доска Случайных Квестов</h3>
+                <div id="quest-card" class="quest-card">
+                    <h4 id="quest-title">Нажмите кнопку, чтобы взять задание...</h4>
+                    <p id="quest-reward"></p>
+                    <button id="take-quest-btn" class="btn btn-primary">Получить квест</button>
+                    <button id="complete-quest-btn" class="btn btn-success" style="display: none;">Выполнить квест</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
